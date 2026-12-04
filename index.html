@@ -1169,6 +1169,72 @@
     .ver-mas-img-wrap { border-radius: 16px 16px 0 0; }
     .cart-btn { right: 4vw; bottom: 32px; }
   }
+
+  /* ===================== NAVIDAD: BANNER, TRAMOS Y LISTA ===================== */
+  .natal-banner { background: var(--rose); color: var(--nude); margin: 0 -22px; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .natal-kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sand); }
+  .natal-title { margin: 0; font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 78%; font-size: 44px; line-height: 0.92; text-transform: uppercase; color: var(--nude); }
+  .natal-title .it { font-size: 40px; }
+  .natal-text { margin: 0; font-size: 14px; line-height: 1.4; color: var(--nude); }
+  .natal-tramos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .natal-tramo { min-height: 44px; border: none; border-radius: 999px; background: var(--ivory); color: var(--rose); font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 80%; text-transform: uppercase; font-size: 14px; cursor: pointer; padding: 10px 12px; }
+  .natal-tramo:hover { background: #FFFFFF; }
+  .natal-lista-btn { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 1.5px solid var(--pink); border-radius: 6px; padding: 14px 16px; color: var(--nude); font-family: 'Archivo', sans-serif; cursor: pointer; }
+  .natal-lista-btn svg path { fill: none; stroke: var(--pink); }
+  .natal-lista-btn .t { display: block; font-weight: 600; font-size: 15px; }
+  .natal-lista-btn .t .it { font-size: 18px; }
+  .natal-lista-btn .s { display: block; font-size: 12px; color: var(--sand); margin-top: 2px; }
+  body.in-cat .natal-banner, body.in-shared .natal-banner { display: none; }
+
+  /* el ✦ de favoritos se corre para dejar espacio al corazón de la lista */
+  .product-card .star-badge { right: 52px; top: 16px; }
+
+  .reg-chips { display: flex; gap: 8px; padding: 14px 16px 0; flex-wrap: wrap; }
+  .reg-note { margin: -6px 16px 12px; font-size: 12px; color: var(--latte); }
+  .ropa-talla { font-size: 12px; color: var(--latte); margin: 2px 0 4px; }
+  .ropa-tallas { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; }
+  .ropa-talla-btn { min-width: 38px; height: 34px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--sand); background: var(--ivory); color: var(--dark); font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .ropa-talla-btn.selected { background: var(--rose); border-color: var(--rose); color: var(--nude); }
+  .product-card .product-img.ropa { object-fit: cover; padding: 0; mix-blend-mode: normal; }
+
+  /* Lista compartida (lo que ve quien abre el link) */
+  #shared-view { display: none; padding-bottom: 110px; }
+  body.in-shared #shared-view { display: block; }
+  body.in-shared #landing-view, body.in-shared #catalog-view, body.in-shared .hero-title, body.in-shared .hero-line, body.in-shared .hero-calcadao, body.in-shared #flight-countdown { display: none !important; }
+  body.in-shared header.hero { padding-top: 14px; padding-bottom: 14px; }
+  .shared-head { background: var(--rose); color: var(--nude); padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 10px; }
+  .shared-head h1 { margin: 0; font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 78%; font-size: 46px; line-height: 0.9; text-transform: uppercase; color: var(--nude); overflow-wrap: anywhere; }
+  .shared-head h1 .it { font-size: 42px; }
+  .shared-head p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; }
+  .shared-list { padding: 20px 16px 0; display: flex; flex-direction: column; gap: 10px; }
+  .shared-item { display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid var(--nude); border-radius: 6px; padding: 10px; }
+  .shared-item-img { width: 72px; height: 72px; object-fit: contain; background: #FAF6F2; border-radius: 4px; flex-shrink: 0; }
+  .shared-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .shared-item-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: var(--latte); text-transform: uppercase; }
+  .shared-item-name { font-size: 15px; font-weight: 800; font-stretch: 80%; text-transform: uppercase; color: var(--dark); line-height: 1.05; }
+  .shared-item-price { font-size: 14px; color: var(--dark); }
+  .shared-item-note { font-size: 11px; color: var(--latte); }
+  .shared-add { min-height: 44px; border: none; border-radius: 999px; background: var(--rose); color: var(--nude); padding: 0 14px; font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+  .shared-add.outline { background: none; border: 1.5px solid var(--rose); color: var(--rose); }
+  .shared-add.added { background: var(--pink); color: var(--rose); }
+  .shared-how { margin: 22px 16px 0; border: 1px solid var(--sand); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--latte); }
+  .shared-how h2 { margin: 0 0 4px; font-family: 'Archivo', sans-serif; font-size: 18px; font-weight: 800; font-stretch: 80%; text-transform: uppercase; color: var(--dark); }
+  .shared-cta { padding: 22px 16px 0; display: flex; flex-direction: column; gap: 10px; }
+  .shared-own { display: flex; align-items: center; gap: 12px; background: var(--pink); border: none; border-radius: 6px; padding: 16px 18px; color: var(--rose); font-family: 'Archivo', sans-serif; text-align: left; cursor: pointer; }
+  .shared-own svg path { fill: none; stroke: var(--rose); }
+  .shared-all { border: 1.5px solid var(--rose); border-radius: 999px; padding: 14px; background: none; color: var(--rose); font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+  @media (min-width: 900px) {
+    .natal-banner { margin: 0 -6vw; padding: 40px 6vw; }
+    .natal-banner > * { width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; }
+    .natal-title { font-size: 72px; }
+    .natal-title .it { font-size: 64px; }
+    .natal-tramos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .reg-chips { padding: 18px 6vw 0; }
+    .reg-note { margin: -8px 6vw 14px; }
+    .shared-head, .shared-list, .shared-how, .shared-cta { max-width: 720px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+    .shared-how { margin-top: 22px; }
+  }
 </style>
 </head>
 <body>
@@ -1184,11 +1250,32 @@
   <div class="hero-by">por <a href="https://www.instagram.com/closebyferr" target="_blank" rel="noopener">@closebyferr</a></div>
   <h1 class="hero-title">Beleza<span class="it">brasileira</span></h1>
   <div class="hero-line" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- NAVIDAD: banner con tramos de precio y lista de Natal -->
+  <section class="natal-banner" aria-label="Regalos de Navidad">
+    <div class="natal-kicker">Especial Navidad</div>
+    <h2 class="natal-title">Regalos <span class="it">desde</span><br><span id="natalDesde">$7.000</span></h2>
+    <p class="natal-text">Ideas listas para regalarle a tu familia, tus amigas o tu pareja.</p>
+    <div class="natal-tramos">
+      <button class="natal-tramo" onclick="openCat('reg1')">Hasta $10.000</button>
+      <button class="natal-tramo" onclick="openCat('reg2')">$10.000 a $20.000</button>
+      <button class="natal-tramo" onclick="openCat('reg3')">$20.000 a $30.000</button>
+      <button class="natal-tramo" onclick="openCat('reg4')">+ de $30.000</button>
+    </div>
+    <button class="natal-lista-btn" onclick="NatalWish.open()">
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <span style="flex:1"><span class="t">Arma tu <span class="it">lista de Natal</span></span><span class="s">Marca tus favoritos con el corazón y comparte tu lista por WhatsApp</span></span>
+    </button>
+  </section>
+
   <div id="flight-countdown">
     <span>Próximo viaje · <strong id="fecha-vuelo-txt"></strong></span>
     <span class="fc-pill">Faltan <span id="dias-cnt"></span> días</span>
   </div>
 </header>
+
+<!-- ===================== LISTA COMPARTIDA (se llena sola si el link trae ?lista=) ===================== -->
+<div id="shared-view"></div>
 
 <!-- ===================== LANDING VIEW ===================== -->
 <div id="landing-view">
@@ -1553,6 +1640,7 @@
   </div>
 </div>
 
+<script src="natal.js"></script>
 <script>
 const productImages = {
   1:"imgs/p1.jpg",2:"imgs/p2.jpg",3:"imgs/p3.jpg",4:"imgs/p4.jpg",
@@ -1600,6 +1688,10 @@ const CAT_LABELS = {
   nuevos:      'Nuevos Ingresos',
   todos:       'Ver Todo',
   bestsellers: 'Best Sellers ✦',
+  reg1:        'Hasta $10.000',
+  reg2:        '$10.000 a $20.000',
+  reg3:        '$20.000 a $30.000',
+  reg4:        '+ de $30.000',
 };
 
 // ENTREGA (tipo de despacho)
@@ -1634,6 +1726,7 @@ function toggleAccordion() { toggleMenu('encargar'); }
 
 function openCat(cat) {
   currentCat = cat;
+  if (TRAMOS[cat]) regFiltro = 'todo';
   document.getElementById('landing-view').style.display = 'none';
   document.body.classList.add('in-cat');
   document.getElementById('catalog-view').style.display = 'block';
@@ -1682,6 +1775,7 @@ function getProductsForCat(cat) {
   if (cat === 'nuevos')      return products.filter(p => p.nuevo === true);
   if (cat === 'todos')       return [...products];
   if (cat === 'bestsellers') return products.filter(p => p.star);
+  if (TRAMOS[cat])           return products.filter(p => enTramo(p.price, cat));
   return [];
 }
 
@@ -1698,9 +1792,11 @@ function catalogLoadFailed() {
   catalogFailed = true;
   catalogReady = false;
   if (pendingCat) renderCatalogError();
+  if (sharedActive) renderShared();
 }
 
 function renderCatalog(cat) {
+  if (TRAMOS[cat]) { renderRegalos(cat); return; }
   const list = getProductsForCat(cat);
   if (!list.length) {
     document.getElementById('catalog').innerHTML = `
@@ -1774,7 +1870,8 @@ function renderCard(p) {
         <img class="product-img" src="imgs/p${p.id}.png" alt="${p.name}" loading="lazy" onclick="openVerMas(${p.id})"
           onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='imgs/p${p.id}.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='flex'}">
         <div class="product-img-placeholder" style="display:none" onclick="openVerMas(${p.id})">${p.emoji}</div>
-        ${p.star ? '<div class="star-badge">♡</div>' : ''}
+        ${NatalWish.heart({ t: 'b', id: p.id, name: p.name, price: p.price, img: 'imgs/p' + p.id, encargo: !(p.stock > 0) })}
+        ${p.star ? '<div class="star-badge">✦</div>' : ''}
         ${p.video ? `<div class="video-badge" onclick="openVideo('${p.video}')">▶ Ver cómo se usa</div>` : ''}
         ${p.sale ? `<div class="sale-card-ribbon">SALE${discount ? ' · ' + discount + '% OFF' : ''}</div>` : ''}
       </div>
@@ -1874,6 +1971,7 @@ function confirmVariant() {
   updateCartUI();
   refreshCard(currentVariantProductId);
   closeVariantModal();
+  if (sharedActive) renderShared();
 }
 
 function addToCart(id) {
@@ -2176,6 +2274,7 @@ function catalogCallback(remote) {
     renderCatalog(pendingCat);
     pendingCat = null;
   }
+  natalDatosListos();
 }
 
 // Actualiza nombre/marca de lo que ya está en el carrito para que coincida
@@ -2345,6 +2444,275 @@ function restartQuiz() {
 }
 
 
+// ============================================================
+// NAVIDAD: tramos de precio (belleza + ropa) y lista compartida
+// ============================================================
+const TRAMOS = { reg1: [0, 10000], reg2: [10001, 20000], reg3: [20001, 30000], reg4: [30001, Infinity] };
+function enTramo(price, cat) { const r = TRAMOS[cat]; return !!r && price >= r[0] && price <= r[1]; }
+
+let ropaProducts = [];
+let ropaState = 'cargando';   // cargando | ok | error
+const ropaTallaSel = {};      // talla elegida por prenda (solo si tiene varias)
+let regFiltro = 'todo';       // todo | belleza | ropa
+
+function ropaTallasDisp(p) {
+  const t = Array.isArray(p.tallas) ? p.tallas : [{ talla: p.talla || '', disponible: p.stock || 0, price: p.price }];
+  return t.filter(x => (parseInt(x.disponible) || 0) > 0);
+}
+function ropaPrecio(p) {
+  const t = ropaTallasDisp(p);
+  return t.length ? Math.min(...t.map(x => Number(x.price) || 0)) : (Number(p.price) || 0);
+}
+function ropaSel(p) {
+  const t = ropaTallasDisp(p);
+  if (t.length === 1) return t[0];
+  return t.find(x => x.talla === ropaTallaSel[p.id]) || null;
+}
+function ropaCartKey(p, talla) { return p.id + '|' + talla; }
+function ropaById(id) { return ropaProducts.find(x => String(x.id) === String(id)); }
+
+function ropaActionsHtml(p) {
+  const sel = ropaSel(p);
+  const key = sel ? ropaCartKey(p, sel.talla) : null;
+  const inCart = key ? cart.find(c => String(c.id) === key) : null;
+  return inCart
+    ? `<button class="add-btn added" onclick="quitarRopa('${p.id}')">✓ Agregado</button>`
+    : `<button class="add-btn" onclick="addRopaToCart('${p.id}')">Agregar</button>`;
+}
+
+function renderRopaCard(p) {
+  const pid = String(p.id);
+  const tallas = ropaTallasDisp(p);
+  const sel = ropaSel(p);
+  const price = sel ? Number(sel.price) : ropaPrecio(p);
+  const heart = NatalWish.heart(
+    { t: 'r', id: pid, group: pid, talla: sel ? sel.talla : '', name: p.name, price, img: 'imgs/' + (p.foto || pid) + '_1' },
+    sel ? null : `alert('Elige tu talla primero 🙏')`
+  );
+  const tallaHtml = tallas.length > 1
+    ? `<div class="ropa-tallas">${tallas.map(t => `<button class="ropa-talla-btn ${sel && sel.talla === t.talla ? 'selected' : ''}" onclick="pickRopaTalla('${pid}','${t.talla}')">${NatalWish.tallaTxt(t.talla)}</button>`).join('')}</div>`
+    : `<div class="ropa-talla">Talla ${NatalWish.tallaTxt(tallas[0] ? tallas[0].talla : (p.talla || ''))}</div>`;
+  return `
+    <div class="product-card" id="rcard-${pid}">
+      <div style="position:relative;">
+        ${NatalWish.imgTag('imgs/' + (p.foto || pid) + '_1', p.name, 'product-img ropa')}
+        ${heart}
+      </div>
+      <div class="product-info">
+        <div class="product-brand">ROPA DEPORTIVA</div>
+        <div class="product-name">${p.name}</div>
+        ${tallaHtml}
+        <div class="product-price">${formatPrice(price)}</div>
+        <div class="btn-row">${ropaActionsHtml(p)}</div>
+      </div>
+    </div>`;
+}
+
+function refreshRopa(pid) {
+  const p = ropaById(pid);
+  const el = document.getElementById('rcard-' + pid);
+  if (p && el) el.outerHTML = renderRopaCard(p);
+  if (sharedActive) renderShared();
+}
+function pickRopaTalla(pid, talla) { ropaTallaSel[pid] = talla; refreshRopa(pid); }
+
+function addRopaToCart(pid) {
+  const p = ropaById(pid);
+  if (!p) return;
+  const sel = ropaSel(p);
+  if (!sel) { alert('Elige tu talla primero 🙏'); return; }
+  const key = ropaCartKey(p, sel.talla);
+  if (!cart.find(c => String(c.id) === key)) {
+    cart.push({ id: key, groupId: p.id, name: p.name + ' — talla ' + NatalWish.tallaTxt(sel.talla),
+                talla: sel.talla, tipo: p.tipo, price: Number(sel.price) || 0, max: parseInt(sel.disponible) || 1, qty: 1 });
+  }
+  saveCart(cart); updateCartUI(); refreshRopa(pid);
+}
+function quitarRopa(pid) {
+  const p = ropaById(pid);
+  const sel = p ? ropaSel(p) : null;
+  if (sel) removeFromCart(ropaCartKey(p, sel.talla));
+  refreshRopa(pid);
+}
+
+function setRegFiltro(f) { regFiltro = f; renderRegalos(currentCat); }
+
+function renderRegalos(cat) {
+  const f = regFiltro;
+  const belleza = products.filter(p => enTramo(p.price, cat));
+  const ya = belleza.filter(p => p.stock > 0);
+  const enc = belleza.filter(p => !(p.stock > 0));
+  const ropa = ropaProducts.filter(p => ropaTallasDisp(p).length && enTramo(ropaPrecio(p), cat));
+
+  const chips = [['todo', 'Todo'], ['belleza', 'Belleza'], ['ropa', 'Ropa']]
+    .map(([k, l]) => `<button class="chip ${f === k ? 'solid' : ''}" onclick="setRegFiltro('${k}')">${l}</button>`).join('');
+  let html = `<div class="reg-chips">${chips}</div>`;
+
+  const yaCards = [
+    ...(f !== 'ropa' ? ya.map(p => renderCard(p)) : []),
+    ...(f !== 'belleza' ? ropa.map(renderRopaCard) : []),
+  ];
+  if (yaCards.length) {
+    html += `<div class="section-header"><h2>YA EN CHILE</h2><div class="section-line"></div></div>
+      <div class="reg-note">Entrega inmediata</div>
+      <div class="products-grid">${yaCards.join('')}</div>`;
+  }
+  if (f !== 'belleza' && ropaState === 'cargando') {
+    html += `<div class="reg-note" style="margin-top:8px;">Cargando ropa deportiva...</div>`;
+  }
+  const hayEnc = f !== 'ropa' && enc.length;
+  if (hayEnc) {
+    html += `<div class="section-header"><h2>POR ENCARGO</h2><div class="section-line"></div></div>
+      <div class="reg-note">Llegan desde el 28 de diciembre, después de Navidad.</div>
+      <div class="products-grid">${enc.map(p => renderCard(p)).join('')}</div>`;
+  }
+  if (!yaCards.length && !hayEnc && !(f !== 'belleza' && ropaState === 'cargando')) {
+    html += `<div class="empty-cat"><span>🌿</span>No hay productos en este tramo por ahora.</div>`;
+  }
+  document.getElementById('catalog').innerHTML = html;
+  updateCartUI();
+}
+
+// "Regalos desde $X": el precio más bajo de lo que está disponible ahora
+function actualizarDesde() {
+  const precios = [
+    ...products.filter(p => p.stock > 0).map(p => Number(p.price) || 0),
+    ...ropaProducts.filter(p => ropaTallasDisp(p).length).map(ropaPrecio),
+  ].filter(n => n > 0);
+  if (precios.length) document.getElementById('natalDesde').textContent = formatPrice(Math.min(...precios));
+}
+
+// Se llama cada vez que termina de cargar el catálogo de belleza o el de ropa
+function natalDatosListos() {
+  if (catalogReady) actualizarDesde();
+  if (TRAMOS[currentCat] && catalogReady && document.getElementById('searchInput').value.trim() === '') renderRegalos(currentCat);
+  if (sharedActive) renderShared();
+}
+
+(function initRopa() {
+  const timer = setTimeout(() => { if (ropaState === 'cargando') { ropaState = 'error'; natalDatosListos(); } }, 15000);
+  window._ropaCallback = function(data) {
+    clearTimeout(timer);
+    ropaState = Array.isArray(data) ? 'ok' : 'error';
+    ropaProducts = Array.isArray(data) ? data : [];
+    natalDatosListos();
+  };
+  const s = document.createElement('script');
+  s.src = SCRIPT_URL + '?callback=_ropaCallback&sheet=sportwear&t=' + Date.now();
+  s.onerror = () => { clearTimeout(timer); ropaState = 'error'; natalDatosListos(); };
+  document.head.appendChild(s);
+})();
+
+// ---------- Lista compartida: closebyfer.cl/?lista=Paula&i=37,55,R112~M ----------
+const sharedParams = new URLSearchParams(location.search);
+const sharedNombre = (sharedParams.get('lista') || '').trim().slice(0, 30);
+const sharedKeys = (sharedParams.get('i') || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 40);
+let sharedActive = sharedParams.has('lista') && sharedKeys.length > 0;
+
+const HEART_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+
+function sharedFila(img, kicker, name, priceHtml, note, btn) {
+  return `
+    <div class="shared-item">
+      ${img}
+      <div class="shared-item-info">
+        <span class="shared-item-kicker">${kicker}</span>
+        <span class="shared-item-name">${NatalWish.esc(name)}</span>
+        <span class="shared-item-price">${priceHtml}</span>
+        ${note ? `<span class="shared-item-note">${note}</span>` : ''}
+      </div>
+      ${btn}
+    </div>`;
+}
+
+function sharedAddBelleza(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (p.variants) openVariantModal(id); else addToCart(id);
+  renderShared();
+}
+function sharedQuitarBelleza(id) { removeFromCart(String(id)); renderShared(); }
+
+function renderShared() {
+  const el = document.getElementById('shared-view');
+  const nombre = NatalWish.esc(sharedNombre || 'ti');
+  const listo = (catalogReady || catalogFailed) && ropaState !== 'cargando';
+  let lista = '';
+  if (!listo) {
+    lista = `<div class="empty-cat"><span>🌿</span>Cargando la lista...</div>`;
+  } else {
+    let faltan = 0;
+    const filas = [];
+    sharedKeys.forEach(k => {
+      const i = k.indexOf('~');
+      if (i > 0) {
+        // Ropa: "ID~TALLA"
+        const p = ropaById(k.slice(0, i));
+        const talla = k.slice(i + 1);
+        const t = p ? ropaTallasDisp(p).find(x => x.talla === talla) : null;
+        if (!p || !t) { faltan++; return; }
+        ropaTallaSel[p.id] = t.talla;
+        const enCarrito = cart.some(c => String(c.id) === ropaCartKey(p, t.talla));
+        filas.push(sharedFila(
+          NatalWish.imgTag('imgs/' + (p.foto || p.id) + '_1', p.name, 'shared-item-img'),
+          'Ropa · Ya en Chile', p.name,
+          formatPrice(t.price) + ' · <strong>Talla ' + NatalWish.esc(NatalWish.tallaTxt(t.talla)) + '</strong>', '',
+          enCarrito ? `<button class="shared-add added" onclick="quitarRopa('${p.id}')">✓ Agregado</button>`
+                    : `<button class="shared-add" onclick="addRopaToCart('${p.id}')">Agregar</button>`));
+      } else {
+        // Belleza: ID del Inventario
+        const p = products.find(x => String(x.id) === k);
+        if (!p) { faltan++; return; }
+        const ya = p.stock > 0;
+        const enCarrito = cart.some(c => c.id === p.id);
+        filas.push(sharedFila(
+          NatalWish.imgTag('imgs/p' + p.id, p.name, 'shared-item-img'),
+          NatalWish.esc(p.brand) + (ya ? ' · Ya en Chile' : ' · Encargo'), p.name,
+          formatPrice(p.price), ya ? '' : 'Llega desde el 28 de diciembre',
+          enCarrito ? `<button class="shared-add added" onclick="sharedQuitarBelleza(${p.id})">✓ Agregado</button>`
+                    : `<button class="shared-add ${ya ? '' : 'outline'}" onclick="sharedAddBelleza(${p.id})">${ya ? 'Agregar' : 'Encargar'}</button>`));
+      }
+    });
+    lista = filas.join('');
+    if (faltan) lista += `<div class="shared-item-note" style="padding:4px 2px;">${faltan === 1 ? 'Un producto de la lista ya no está disponible.' : faltan + ' productos de la lista ya no están disponibles.'}</div>`;
+    if (!filas.length) lista += `<div class="empty-cat"><span>🌿</span>Revisa todos los regalos más abajo 🎁</div>`;
+  }
+
+  el.innerHTML = `
+    <div class="shared-head">
+      <span class="natal-kicker">Lista de Navidad</span>
+      <h1>Ideas de regalo <span class="it">para</span> ${nombre}</h1>
+      <p>${nombre} eligió estos favoritos en <strong>Closebyfer</strong>, una tienda de belleza y ropa deportiva con productos traídos de Brasil por Feña.</p>
+    </div>
+    <div class="shared-list">${lista}</div>
+    <div class="shared-how">
+      <h2>¿Cómo se compra?</h2>
+      <span>1. Agrega el regalo al carrito y envía tu pedido con tu Instagram.</span>
+      <span>2. Feña te escribe por Instagram para confirmar disponibilidad.</span>
+      <span>3. Coordinan la entrega a tu nombre, así es sorpresa.</span>
+      <span style="color:var(--dark);">No se realiza ningún cobro al enviar el pedido 🌿</span>
+    </div>
+    <div class="shared-cta">
+      <button class="shared-own" onclick="salirDeLista(true)">
+        ${HEART_ICON}
+        <span><span style="display:block;font-weight:600;font-size:15px;">¿Quieres armar la tuya?</span><span style="font-size:13px;">Arma tu propia <span class="it" style="font-size:16px;">lista de Natal</span> y compártela</span></span>
+      </button>
+      <button class="shared-all" onclick="salirDeLista(false)">Ver todos los regalos</button>
+    </div>`;
+  updateCartUI();
+}
+
+function salirDeLista(abrirLista) {
+  sharedActive = false;
+  document.body.classList.remove('in-shared');
+  document.getElementById('shared-view').innerHTML = '';
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  window.scrollTo(0, 0);
+  if (abrirLista) NatalWish.open();
+}
+
+if (sharedActive) { document.body.classList.add('in-shared'); renderShared(); }
+
 updateCartUI();
 
 (function initCatalog() {
@@ -2374,7 +2742,7 @@ updateCartUI();
 
 (function() {
   const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  const vuelo = new Date('2026-11-27T00:00:00');
+  const vuelo = new Date('2026-12-26T00:00:00');
   const hoy = new Date();
   const diff = Math.ceil((vuelo - hoy) / (1000 * 60 * 60 * 24));
   const cnt = document.getElementById('dias-cnt');

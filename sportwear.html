@@ -280,6 +280,8 @@
     .ficha-name { font-size: 36px; }
     .cart-btn { right: 4vw; bottom: 32px; }
   }
+  /* el ✦ de favoritos se corre para dejar espacio al corazón de la lista de Natal */
+  .fashion-card .star-badge { right: 52px; top: 16px; }
 </style>
 </head>
 <body>
@@ -393,6 +395,7 @@
   </div>
 </div>
 
+<script src="natal.js"></script>
 <script>
 const CART_KEY = 'cbu_cart';
 function loadCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch(e) { return []; } }
@@ -531,7 +534,8 @@ function renderCard(p) {
     <div class="fashion-card" id="card-${pid}">
       <div class="card-slider" id="slider-${pid}" onclick="openFichaFromCard('${pid}')">
         <div class="card-track" id="track-${pid}">${slidesHtml}</div>
-        ${p.star ? '<div class="star-badge">♡</div>' : ''}
+        ${wishHeartSW(p)}
+        ${p.star ? '<div class="star-badge">✦</div>' : ''}
         ${p.video ? `<div class="video-badge" onclick="window.open('${p.video}','_blank')">▶ Ver cómo se usa</div>` : ''}
         ${dotsHtml}
         ${p.sale ? `<div class="sale-ribbon">SALE${discount?' · '+discount+'% OFF':''}</div>` : ''}
@@ -580,6 +584,25 @@ function renderActions(p, scope) {
     : `<button class="add-btn" onclick="addToCart('${pid}')">Agregar</button>`;
 
   return tallaHtml + priceHtml + btnHtml;
+}
+
+// Corazón de la lista de Natal (natal.js)
+function wishEntrySW(p, t) {
+  return { t: 'r', id: String(p.id), group: String(p.id), talla: t.talla, name: p.name,
+           price: Number(t.price) || Number(p.price) || 0, img: 'imgs/' + (p.foto || p.id) + '_1' };
+}
+function wishHeartSW(p) {
+  const tallas = getTallas(p) || [{ talla: p.talla || 'NO APLICA', price: p.price }];
+  if (tallas.length === 1) return NatalWish.heart(wishEntrySW(p, tallas[0]));
+  return NatalWish.heart(wishEntrySW(p, { talla: '', price: p.price }), `wishRopaSW('${p.id}')`);
+}
+function wishRopaSW(pid) {
+  const p = products.find(x => String(x.id) === String(pid));
+  if (!p) return;
+  if (NatalWish.hasGroup(pid)) { NatalWish.add(wishEntrySW(p, { talla: '', price: p.price })); return; }
+  const t = (getTallas(p) || []).find(x => x.talla === selectedTalla[pid]);
+  if (!t) { document.querySelectorAll('[data-hint="' + pid + '"]').forEach(h => h.style.display = 'block'); return; }
+  NatalWish.add(wishEntrySW(p, t));
 }
 
 function pickTalla(pid, talla) {
