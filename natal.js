@@ -102,17 +102,44 @@
     else prompt('Copia este link:', link);
   }
 
+  // ---------- Botones para ir a ver productos ----------
+  function ctasHtml(titulo) {
+    return `<div class="wish-ctas-title">${titulo}</div>
+      <div class="wish-ctas">
+        <button type="button" class="wish-cta" onclick="NatalWish.go('entrega')">Ya en Chile<span>Entrega inmediata</span></button>
+        <button type="button" class="wish-cta" onclick="NatalWish.go('ropa')">Ropa deportiva<span>Ya en Chile</span></button>
+        <button type="button" class="wish-cta" onclick="NatalWish.go('encargo')">Por encargo<span>Desde el 28 de diciembre</span></button>
+        <button type="button" class="wish-cta" onclick="NatalWish.go('todos')">Ver todo<span>Todo el catálogo</span></button>
+      </div>`;
+  }
+  function go(cat) {
+    close();
+    const enSport = /sportwear\.html/.test(location.pathname);
+    if (cat === 'ropa') {
+      if (!enSport) location.href = 'sportwear.html';
+      return;
+    }
+    if (typeof window.openCat === 'function' && document.getElementById('catalog-view')) {
+      if (document.body.classList.contains('in-shared') && typeof window.salirDeLista === 'function') window.salirDeLista(false);
+      window.openCat(cat);
+    } else {
+      location.href = 'index.html?ver=' + cat;
+    }
+  }
+
   // ---------- Ventana "Mi lista de Natal" ----------
   function renderModal() {
     const box = document.getElementById('wishItems');
     if (!box) return;
     const actions = document.getElementById('wishActions');
     if (!wish.length) {
-      box.innerHTML = `<div class="wish-empty">Toca el <span class="wish-mini">${HEART_SVG}</span> en los productos que te gustan y aparecen acá.<br>Después compartes tu lista por WhatsApp para que sepan qué regalarte 🎁</div>`;
+      box.innerHTML = `<div class="wish-empty">Toca el <span class="wish-mini">${HEART_SVG}</span> en los productos que te gustan y aparecen acá.<br>Después compartes tu lista por WhatsApp para que sepan qué regalarte 🎁</div>` + ctasHtml('Ir a ver productos');
       actions.style.display = 'none';
+      document.getElementById('wishMore').innerHTML = '';
       return;
     }
     actions.style.display = 'flex';
+    document.getElementById('wishMore').innerHTML = ctasHtml('¿Quieres agregar más?');
     box.innerHTML = wish.map(w => `
       <div class="wish-item">
         ${imgTag(w.img, w.name, 'wish-item-img')}
@@ -161,6 +188,12 @@
   .wish-input { font-family:'Archivo',sans-serif; font-size:16px; padding:13px 16px; border:1px solid var(--sand); border-radius:999px; background:#FFFFFF; color:var(--dark); }
   .wish-hint { display:none; font-size:12px; color:var(--rose); font-weight:600; }
   .wish-btn { border:none; border-radius:999px; padding:15px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:600; cursor:pointer; background:var(--rose); color:var(--nude); }
+  .wish-ctas-title { font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--latte); margin:18px 0 8px; }
+  .wish-ctas { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .wish-cta { min-height:56px; text-align:left; border:none; border-radius:6px; background:var(--nude); color:var(--rose); padding:10px 12px;
+    font-family:'Archivo',sans-serif; font-size:14px; font-weight:800; font-stretch:80%; text-transform:uppercase; cursor:pointer; }
+  .wish-cta span { display:block; font-size:11px; font-weight:400; font-stretch:100%; text-transform:none; color:var(--latte); margin-top:2px; }
+  .wish-cta:hover { background:var(--sand); }
   .wish-btn.outline { background:none; border:1.5px solid var(--rose); color:var(--rose); font-size:14px; }
   @media (min-width:900px) { .wish-pill { left:4vw; bottom:32px; } }
   `;
@@ -187,10 +220,11 @@
         <button type="button" class="wish-btn" onclick="NatalWish.shareWhatsapp()">Compartir por WhatsApp</button>
         <button type="button" class="wish-btn outline" id="wishCopyBtn" onclick="NatalWish.copyLink()">Copiar link</button>
       </div>
+      <div id="wishMore"></div>
     </div>
   </div>`;
   while (wrap.firstElementChild) document.body.appendChild(wrap.firstElementChild);
 
-  window.NatalWish = { heart, toggle, add, remove, refresh, open, close, shareWhatsapp, copyLink, imgTag, esc, money, tallaTxt, hasGroup, _imgErr: imgErr, items: () => wish.slice() };
+  window.NatalWish = { go, heart, toggle, add, remove, refresh, open, close, shareWhatsapp, copyLink, imgTag, esc, money, tallaTxt, hasGroup, _imgErr: imgErr, items: () => wish.slice() };
   refresh();
 })();
